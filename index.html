@@ -1476,6 +1476,14 @@
         }
         return null;
       }
+      function selectBookingSlot(time) {
+        const date = new Date(time);
+        day = dateKey(date);
+        slot = time;
+        $("bookingDate").value = day;
+        $("preferredTime").value = date.toTimeString().slice(0, 5);
+        render();
+      }
       function chooseNextAvailable() {
         if (state.shopClosed?.[shop.id]) {
           $("notice").textContent =
@@ -1502,11 +1510,7 @@
           $("notice").focus();
           return;
         }
-        day = next.day;
-        $("bookingDate").value = day;
-        slot = next.time;
-        $("preferredTime").value = new Date(slot).toTimeString().slice(0, 5);
-        render();
+        selectBookingSlot(next.time);
         if (!slot) {
           $("notice").textContent =
             "O horário encontrado ficou indisponível. Busque novamente ou escolha outro horário.";
@@ -1807,9 +1811,7 @@ $("myBookingsShop").textContent = "Barbearia selecionada: " + shop.name;
             null,
             t === slot,
             () => {
-              $("preferredTime").value = new Date(t).toTimeString().slice(0, 5);
-              slot = t;
-              render();
+              selectBookingSlot(t);
               if (!slot) $("preferredTime").focus();
             },
             "pill",
