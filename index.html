@@ -2467,7 +2467,7 @@ function renderRescheduleSlots() {
       };
       $("openManagement").onclick = openOwnerManagement;
       $("closeManagement").onclick = () => $("management").close();
-      $("management").addEventListener("close", () => $("openManagement").focus());
+
       let cashRecordId = null;
       function cashAmounts(price, receivedText) {
         const value = receivedText.trim();
@@ -2576,19 +2576,28 @@ function openCashRecord(id) {
         speakVoice($("cashFeedback").textContent, "cashFeedback", $("cashFeedback"));
       }
       $("cancelCash").onclick = closeCashRecord;
-      $("management").addEventListener("close", closeCashRecord);
+      $("management").addEventListener("close", () => {
+        closeCashRecord(false);
+        const opener = managementOpener;
+        managementOpener = null;
+        const target = opener?.isConnected && !opener.disabled && !opener.closest("[hidden]")
+          ? opener : $("ownerArea");
+        target.focus();
+      });
 
       function ownedShop() {
         const account = readDemoProfile();
         return account?.role === "owner" ? shops.find((entry) => entry.id === account.shopId) : null;
       }
-      function openOwnerManagement() {
+      let managementOpener = null;
+      function openOwnerManagement(event) {
         const entry = ownedShop();
         if (!entry) {
           openAccountForm("owner");
           $("demoAccountStatus").textContent = "Escolha o perfil de barbearia para experimentar a gestão.";
           return;
         }
+        managementOpener = event?.currentTarget || $("ownerArea");
         showAgenda(true, false);
         $("managementShop").value = entry.id;
         $("managementShop").disabled = true;
