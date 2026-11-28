@@ -3256,6 +3256,8 @@ function voiceNotice(message) {
           if (spokenFeedback) speakVoice(spokenFeedback);
         };
         try {
+          clearSpokenText();
+          window.speechSynthesis?.cancel();
           recognition.start();
           listening = recognition;
           $("voice").setAttribute("aria-pressed", "true");
