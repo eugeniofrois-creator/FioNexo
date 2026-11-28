@@ -1741,7 +1741,7 @@ $("myBookingsShop").textContent = "Barbearia selecionada: " + shop.name;
           const key = dateKey(d);
           button(
             "days",
-            i === 0 ? "Hoje" : label(d),
+            (i === 0 ? "Hoje · " : i === 1 ? "Amanhã · " : "") + label(d),
             null,
             validDate && key === day,
             () => {
