@@ -3262,6 +3262,7 @@ function voiceNotice(message) {
           listening = null;
           $("voice").setAttribute("aria-pressed", "false");
           $("voice").textContent = "🎙 Voz";
+          $("voice").setAttribute("aria-label", "Navegar por voz");
           if (spokenFeedback) speakVoice(spokenFeedback);
         };
         try {
@@ -3271,6 +3272,7 @@ function voiceNotice(message) {
           listening = recognition;
           $("voice").setAttribute("aria-pressed", "true");
           $("voice").textContent = "Parar voz";
+          $("voice").setAttribute("aria-label", "Parar voz");
           voiceNotice("Escutando. " + $("voiceHelp").textContent);
         } catch {
           voiceNotice("Não foi possível ativar o microfone. Use os botões ou o teclado.");
