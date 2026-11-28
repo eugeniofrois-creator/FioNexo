@@ -1099,7 +1099,8 @@
         </form>
       </dialog>
     </main>
-    <div id="bootStatus" role="status" aria-live="polite">Preparando sua agenda…</div>
+    <div id="bootStatus" role="status" aria-live="polite"><span id="bootMessage">Preparando sua agenda…</span>
+      <button type="button" class="pill" id="retryAgenda" hidden>Tentar novamente</button></div>
     <noscript
       ><style>
         #bootStatus,
@@ -1118,6 +1119,7 @@
     <script>
       const $ = (id) => document.getElementById(id),
         min = 60000;
+      $("retryAgenda").onclick = () => window.location.reload();
       const initialPageTitle = document.title;
       function updatePageTitle() {
         const title = $("mainContent").hidden ? initialPageTitle : shop.name + " · FioNexo";
@@ -3298,7 +3300,8 @@ function voiceNotice(message) {
           if (!document.hidden) refreshDemo();
         });
       } catch {
-        $("bootStatus").textContent =
+        $("retryAgenda").hidden = false;
+        $("bootMessage").textContent =
           "Não foi possível preparar a agenda. Recarregue a página para tentar novamente.";
       }
     </script>
