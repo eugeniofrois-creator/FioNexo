@@ -2393,7 +2393,7 @@ function renderRescheduleSlots() {
         metrics.replaceChildren();
         for (const [title, value] of [
           ["Recebido · demonstração", money(total)], ["Concluídos", String(records.length)],
-          ["Ticket médio", records.length ? money(total / records.length) : money(0)],
+          ["Média por atendimento", records.length ? money(total / records.length) : money(0)],
           ["Reservas pendentes", String(pending)],
           ["Dinheiro · demonstração", money(records.filter((item) => item.paymentMethod === "cash_demo").reduce((sum, item) => sum + item.price, 0))]
         ]) {
