@@ -1665,11 +1665,14 @@ $("myBookingsShop").textContent = "Barbearia selecionada: " + shop.name;
         renderShopStatus();
         renderMyBookings();
         for (const id of ["staff", "panelStaff", "professional", "slots", "list"]) $(id).replaceChildren();
-        $("summary").textContent = "Esta barbearia está sem profissionais cadastrados.";
+        $("professional").add(new Option("Nenhum profissional cadastrado", ""));
+        $("slotSuggestionsTitle").hidden = true;
+        $("panelBookingsTitle").textContent = "Reservas · " + shop.name;
+        $("summary").textContent = shop.name + " está sem profissionais cadastrados.";
         $("timeFeedback").textContent = "O responsável pode cadastrar profissionais na Área da barbearia.";
         $("confirm").disabled = true;
         for (const id of ["cut", "pause", "presence", "professional"]) $(id).disabled = true;
-        $("status").textContent = "Equipe vazia. Cadastre um profissional na gestão.";
+        $("status").textContent = shop.name + " · Equipe vazia. Cadastre um profissional na gestão.";
       }
 
       function render() {
