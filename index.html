@@ -2453,6 +2453,7 @@ function renderRescheduleSlots() {
       $("managementDate").onchange = () => {
         closeCashRecord(false);
         $("cashFeedback").textContent = "";
+        $("managementFeedback").textContent = "";
         renderManagement();
       };
       $("managementDate").oninput = $("managementDate").onchange;
@@ -2593,7 +2594,7 @@ function openCashRecord(id) {
         $("managementShop").disabled = true;
         $("managementDate").value = today();
         collectDemoCompletions(Date.now());
-        renderManagement();
+        $("managementDate").onchange();
         renderTeam();
         $("management").showModal();
       }
