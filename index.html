@@ -2948,7 +2948,11 @@ function openCashRecord(id) {
             ".",
         );
       }
-      $("customer").oninput = () => $("customer").setCustomValidity("");
+      $("customer").oninvalid = () => $("customer").setAttribute("aria-invalid", "true");
+      $("customer").oninput = () => {
+        $("customer").setCustomValidity("");
+        $("customer").removeAttribute("aria-invalid");
+      };
       function createReservation(customer, start) {
         const [serviceName, duration, price] = services[service];
         return {
