@@ -3300,6 +3300,9 @@ function voiceNotice(message) {
         document.addEventListener("visibilitychange", () => {
           if (!document.hidden) refreshDemo();
         });
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) refreshDemo();
+        });
       } catch {
         $("retryAgenda").hidden = false;
         $("bootMessage").textContent =
