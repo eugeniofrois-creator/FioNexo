@@ -1433,6 +1433,7 @@
       const canReschedule = (r) => canChange(r) && r.start - Date.now() >= rescheduleLeadTime;
       const rescheduleRule =
         "Remarcação permitida com pelo menos 4 horas de antecedência do atendimento.";
+      $("reservationDemoNotice").querySelector("small").append(" " + rescheduleRule);
       const canChange = (r) => r.status === "confirmed" && r.start > Date.now() && inShop(r);
       function serviceSpeech(index) {
         const [name, duration, price] = services[index];
