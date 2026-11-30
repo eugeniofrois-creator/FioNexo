@@ -3069,6 +3069,12 @@ function openCashRecord(id) {
       let spokenTextSpans = [];
       let highlightedReply = null;
 
+      for (const id of ["chat", "reschedule", "management"]) {
+        $(id).addEventListener("close", () => {
+          clearSpokenText();
+          window.speechSynthesis?.cancel();
+        });
+      }
       function clearSpokenText() {
         for (const span of spokenTextSpans) span.replaceWith(...span.childNodes);
         spokenTextSpans = [];
