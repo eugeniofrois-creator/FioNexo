@@ -2581,7 +2581,10 @@ function openCashRecord(id) {
         $("cashFeedback").textContent = "Registro em dinheiro desfeito. O atendimento continua no histórico demonstrativo.";
         speakVoice($("cashFeedback").textContent, "cashFeedback", $("cashFeedback"));
       }
-      $("cancelCash").onclick = closeCashRecord;
+      $("cancelCash").onclick = () => {
+        closeCashRecord();
+        $("cashFeedback").textContent = "Preenchimento cancelado. O registro de dinheiro não foi alterado.";
+      };
       $("management").addEventListener("close", () => {
         closeCashRecord(false);
         const opener = managementOpener;
