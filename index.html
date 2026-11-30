@@ -2930,7 +2930,7 @@ function openCashRecord(id) {
           )
             return;
         }
-        const end = now + (r ? r.end - r.start : 30 * min);
+        const end = now + (r ? r.end - r.start : services[service][1] * min);
         if (
           conflicts(now, end, r) &&
           !window.confirm("Este atendimento pode cruzar uma reserva. Continuar?")
