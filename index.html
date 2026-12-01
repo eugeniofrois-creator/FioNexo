@@ -1546,9 +1546,9 @@
             const active = state.staff[staffKey(entry, name)]?.active;
             return active?.until > now;
           });
-          return finishing
-            ? { color: "yellow", text: "Encerrando atendimentos · Sem novas reservas" }
-            : { color: "off", text: "Fechada" };
+          if (finishing) return { color: "yellow", text: "Encerrando atendimentos · Sem novas reservas" };
+          const text = demoShopClosed(now) ? "Fechada · Abre " + demoReopeningLabel(now) : "Fechada";
+          return { color: "off", text };
         }
         if (
           entry.staff.some(
@@ -2241,6 +2241,12 @@ function renderRescheduleSlots() {
         const date = new Date(time);
         date.setDate(date.getDate() + 1);
         return at(dateKey(date), demoOpening);
+      }
+      function demoReopeningLabel(time) {
+        const openingToday = at(dateKey(new Date(time)), demoOpening);
+        return time < openingToday
+          ? "hoje às " + clock(openingToday)
+          : "amanhã às " + clock(nextDemoOpening(time));
       }
       function demoSchedule(shopIndex, staffIndex, now) {
         if (demoDayOff(shopIndex, staffIndex, now))
