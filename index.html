@@ -2347,8 +2347,8 @@ function renderRescheduleSlots() {
         }
         const browserTimeZone = new Intl.DateTimeFormat("pt-BR").resolvedOptions().timeZone || "Não informado";
         const rows = [
-          ["Barbearia", "Dia", "Profissional", "Serviço", "Início (UTC)", "Fim (UTC)", "Valor do serviço",
-           "Pagamento", "Dinheiro entregue", "Troco", "Registrado por", "Origem", "Tipo",
+          ["Barbearia", "Dia", "Profissional", "Serviço", "Início (UTC)", "Fim (UTC)", "Valor do serviço (R$)",
+           "Pagamento", "Dinheiro entregue (R$)", "Troco (R$)", "Registrado por", "Origem", "Tipo",
            "Data e início (fuso do navegador)", "Data e fim (fuso do navegador)", "Fuso horário do navegador"],
           ...records.slice().sort((a, b) => a.end - b.end).map((record) => [
             entry.name, dateInput.value, record.barber, record.serviceName,
