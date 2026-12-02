@@ -2078,9 +2078,11 @@ function renderRescheduleSlots() {
               ? "Preencha uma data válida no período permitido. Sua reserva atual foi mantida."
               : state.shopClosed?.[shop.id]
                 ? "Esta barbearia está fechada para novas reservas e remarcações. Sua reserva atual foi mantida. Consulte novamente quando ela reabrir."
-                : index < 0 || profile(index).absent
-                  ? r.barber + " está indisponível para remarcações. Sua reserva atual foi mantida."
-                  : "Escolha outra data para ver mais horários. Sua reserva atual foi mantida."
+                : index >= 0 && selectedStaffDayOff(index, at(date, demoOpening))
+                  ? r.barber + " está de folga nesta data. Escolha outro dia. Sua reserva atual foi mantida."
+                  : index < 0 || (profile(index).absent && !profile(index).demoDayOff)
+                    ? r.barber + " está indisponível para remarcações. Sua reserva atual foi mantida."
+                    : "Escolha outra data para ver mais horários. Sua reserva atual foi mantida."
           : "";
         const feedback = $("rescheduleFeedback");
         if (feedback.textContent !== feedbackText) feedback.textContent = feedbackText;
