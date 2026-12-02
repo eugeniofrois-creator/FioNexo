@@ -2006,14 +2006,13 @@ $("myBookingsShop").textContent = "Barbearia selecionada: " + shop.name;
           return;
         }
         bookingToMove = r;
-        const bookedService = r.serviceName ? r.serviceName + " · " : "";
         $("rescheduleContext").textContent =
           "Reserva atual: " +
           shop.name +
           " · " +
           r.barber +
           " · " +
-          bookedService +
+          reservationServiceLabel(r) + " · " +
           label(r.start) +
           " das " +
           clock(r.start) +
