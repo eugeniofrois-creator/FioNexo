@@ -1596,6 +1596,16 @@
         );
       };
       // v15: o campo de horário é a fonte da seleção; vazio/inválido nunca mantém reserva anterior.
+      function bookingHoursFeedback(time, date, duration) {
+        if (!time) return "";
+        const opening = at(date, demoOpening);
+        const closing = at(date, "18:00");
+        if (time < opening) return "A barbearia abre às " + clock(opening) + ". Escolha um horário a partir da abertura.";
+        if (time + duration > closing)
+          return "O serviço precisa terminar até as " + clock(closing) +
+            ". Para este serviço, escolha um horário até as " + clock(closing - duration) + ".";
+        return "";
+      }
       function requestedSlot() {
         const date = $("bookingDate");
         if (!date.value || !date.validity.valid || date.value !== day) return 0;
@@ -1784,6 +1794,7 @@ $("myBookingsShop").textContent = "Barbearia selecionada: " + shop.name;
         available.sort((a, b) =>
           desired ? Math.abs(a - desired) - Math.abs(b - desired) || a - b : a - b,
         );
+        const hoursFeedback = bookingHoursFeedback(desired, day, length * min);
         let timeFeedback = "Digite um horário ou escolha uma sugestão.";
         const dateFeedback = $("dateFeedback");
         const dateMessage = dateInput.validity.rangeUnderflow
@@ -1802,6 +1813,7 @@ $("myBookingsShop").textContent = "Barbearia selecionada: " + shop.name;
         else if (profile().absent && !profile().demoDayOff)
           timeFeedback =
             staff[barber] + " está indisponível para reservas. Escolha outro barbeiro.";
+        else if (hoursFeedback) timeFeedback = hoursFeedback;
         else if (!available.length)
           timeFeedback =
             "Sem horários livres com " +
