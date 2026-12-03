@@ -1706,6 +1706,7 @@ $("myBookingsShop").textContent = "Barbearia selecionada: " + shop.name;
         for (const id of ["staff", "panelStaff", "professional", "slots", "list"]) $(id).replaceChildren();
         $("professional").add(new Option("Nenhum profissional cadastrado", ""));
         $("slotSuggestionsTitle").hidden = true;
+        $("slots").removeAttribute("aria-describedby");
         $("panelBookingsTitle").textContent = "Reservas · " + shop.name;
         $("summary").textContent = shop.name + " está sem profissionais cadastrados.";
         $("timeFeedback").textContent = "O responsável pode cadastrar profissionais na Área da barbearia.";
@@ -1832,12 +1833,19 @@ $("myBookingsShop").textContent = "Barbearia selecionada: " + shop.name;
         const timeInput = $("preferredTime");
         const invalidTime = !timeInput.validity.valid || (validDate && !!timeInput.value && !slot);
         timeInput.setAttribute("aria-invalid", String(invalidTime));
+        const suggestedSlots = available.slice(0, 8);
         const suggestionsTitle = $("slotSuggestionsTitle");
-        suggestionsTitle.hidden = available.length === 0;
-        suggestionsTitle.textContent = desired
-          ? "Horários livres mais próximos do horário digitado"
-          : "Primeiros horários livres do dia";
-        for (const t of available.slice(0, 8)) {
+        const suggestionsGroup = $("slots");
+        const count = suggestedSlots.length;
+        suggestionsTitle.hidden = count === 0;
+        if (count) {
+          const countLabel = count === 1 ? "1 horário sugerido" : count + " horários sugeridos";
+          suggestionsTitle.textContent = countLabel + (desired ? " · Por proximidade do horário digitado" : "");
+          suggestionsGroup.setAttribute("aria-describedby", "slotSuggestionsTitle");
+        } else {
+          suggestionsGroup.removeAttribute("aria-describedby");
+        }
+        for (const t of suggestedSlots) {
           const suggestion = button(
             "slots",
             clock(t) + " até " + clock(t + length * min),
