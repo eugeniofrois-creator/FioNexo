@@ -1500,11 +1500,13 @@
         $("preferredTime").value = date.toTimeString().slice(0, 5);
         render();
       }
+      function closedBookingMessage(now = Date.now()) {
+        const reopening = demoShopClosed(now) ? " A abertura prevista é " + demoReopeningLabel(now) + "." : "";
+        return shop.name + " está fechada para reservas." + reopening + " Você pode consultar outra barbearia.";
+      }
       function chooseNextAvailable() {
         if (state.shopClosed?.[shop.id]) {
-          $("notice").textContent =
-            shop.name +
-            " está fechada para novas reservas. Escolha outra barbearia ou aguarde a reabertura.";
+          $("notice").textContent = closedBookingMessage();
           $("notice").focus();
           return;
         }
@@ -1808,7 +1810,7 @@ $("myBookingsShop").textContent = "Barbearia selecionada: " + shop.name;
         if (dateFeedback.textContent !== dateText) dateFeedback.textContent = dateText;
         if (!validDate) timeFeedback = "Os horários aparecem após a escolha da data.";
         else if (state.shopClosed?.[shop.id])
-          timeFeedback = shop.name + " está fechada para reservas. Escolha outra barbearia.";
+          timeFeedback = closedBookingMessage();
         else if (selectedStaffDayOff(barber, at(day, demoOpening)))
           timeFeedback = staff[barber] + " está de folga nesta data. Escolha outra data ou profissional.";
         else if (profile().absent && !profile().demoDayOff)
